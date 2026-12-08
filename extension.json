@@ -2,7 +2,7 @@
     "name": "Upgrade Readiness",
     "slug": "upgrade-readiness",
     "version": "1.0.0",
-    "released": null,
+    "released": "2026-12-08",
     "packagist": "meetmage/module-upgrade-readiness",
     "description": "Know what your Magento upgrade involves before you start. Pick the Magento and PHP version you want to move to, and the admin report checks every installed extension, theme and app/code module against the exact package versions that release ships: what works as it is, what needs an update (with the version and the composer command), and what blocks the upgrade. CSV export and a CLI command included.",
     "shortDescription": "Check every extension against your next Magento and PHP version before you upgrade",
@@ -89,5 +89,5 @@
         }
     ],
     "documentation": "https://github.com/meetmage-extensions/magento2-module-upgrade-readiness#readme",
-    "status": "in-development"
+    "status": "released"
 }

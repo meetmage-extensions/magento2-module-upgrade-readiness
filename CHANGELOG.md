@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
 ### Added
 - Upgrade readiness report (System > Other Settings > Upgrade Readiness): pick a target Magento version and PHP
   version; every third-party Composer package, theme and app/code module is checked against the exact package
