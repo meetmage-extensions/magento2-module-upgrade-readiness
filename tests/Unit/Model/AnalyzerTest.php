@@ -191,4 +191,21 @@ class AnalyzerTest extends TestCase
         $this->assertSame(Status::READY, $result->getStatus());
         $this->assertStringContainsString('no Magento or PHP version limits', $result->getNote());
     }
+
+    public function testPackagesPulledInByMagentoAreLeftOut(): void
+    {
+        $report = $this->analyzer->analyse(
+            [
+                'magento/module-payment-services' => $this->installed('100.4.9', ['vendor/bundled' => '^4.0']),
+                'vendor/bundled' => $this->installed('4.8.0', ['vendor/bundled-core' => '^4.0', 'magento/framework' => '*']),
+                'vendor/bundled-core' => $this->installed('4.8.0', ['magento/framework' => '^102.0']),
+                'acme/own' => $this->installed('1.0.0', ['vendor/bundled-core' => '^4.0', 'magento/framework' => '^103.0']),
+            ],
+            [],
+            $this->target(),
+            static fn (): ?array => null
+        );
+        $names = array_map(static fn (PackageResult $r): string => $r->getName(), $report->getResults());
+        $this->assertSame(['acme/own'], $names);
+    }
 }

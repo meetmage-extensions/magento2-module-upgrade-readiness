@@ -1,14 +1,45 @@
 {
     "name": "Upgrade Readiness",
     "slug": "upgrade-readiness",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "released": null,
     "packagist": "meetmage/module-upgrade-readiness",
-    "description": "Admin report that checks every installed extension against your next Magento and PHP version: which are ready, which need an update and which block the upgrade.",
-    "shortDescription": "Admin report that checks every installed extension against your next Magento and PHP version: which are ready, which need an update and which block the upgrade.",
+    "description": "Know what your Magento upgrade involves before you start. Pick the Magento and PHP version you want to move to, and the admin report checks every installed extension, theme and app/code module against the exact package versions that release ships: what works as it is, what needs an update (with the version and the composer command), and what blocks the upgrade. CSV export and a CLI command included.",
+    "shortDescription": "Check every extension against your next Magento and PHP version before you upgrade",
     "category": "admin-security",
-    "icon": "puzzle",
-    "features": [],
+    "icon": "rocket",
+    "features": [
+        {
+            "icon": "check",
+            "title": "Ready, update or blocked, per extension",
+            "text": "Every third-party Composer package, theme and app/code module gets a clear status for the Magento and PHP version you choose."
+        },
+        {
+            "icon": "layers",
+            "title": "Exact version matching",
+            "text": "Compares each extension's requirements with the exact Magento modules, framework and libraries the target release ships, plus the target PHP version, the same way Composer does."
+        },
+        {
+            "icon": "rocket",
+            "title": "The version to update to",
+            "text": "When the installed version doesn't fit, it finds the newest published version that does and gives you the composer require command."
+        },
+        {
+            "icon": "shield",
+            "title": "Blockers and abandoned packages",
+            "text": "Shows which requirement conflicts when nothing fits yet, flags abandoned packages with their replacement, and marks Marketplace or private packages to raise with the vendor."
+        },
+        {
+            "icon": "file",
+            "title": "CSV export and CLI",
+            "text": "Download the report for your upgrade plan or a quote, or run bin/magento meetmage:upgrade:check in a pipeline with --fail-on-blockers."
+        },
+        {
+            "icon": "code",
+            "title": "Private by design",
+            "text": "Only package names are sent to Packagist and the Magento release feed. Installed versions and store data stay on your server."
+        }
+    ],
     "compatibility": {
         "magento": [
             "2.4.6",
@@ -24,14 +55,17 @@
             "8.5"
         ],
         "hyva": true,
-        "hyvaVersion": ">=1.3.0"
+        "hyvaVersion": "(any version)"
     },
     "tags": [
-        "upgrade-readiness",
-        "magento2",
-        "hyva"
+        "upgrade",
+        "magento-upgrade",
+        "compatibility",
+        "php-upgrade",
+        "composer",
+        "magento2"
     ],
-    "testedOn": null,
+    "testedOn": "2.4.9",
     "images": [],
     "documentation": "https://github.com/meetmage-extensions/magento2-module-upgrade-readiness#readme",
     "status": "in-development"

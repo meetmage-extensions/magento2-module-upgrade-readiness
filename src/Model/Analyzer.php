@@ -5,6 +5,10 @@ namespace MeetMage\UpgradeReadiness\Model;
 
 /**
  * Decides, for every third-party extension and custom module, whether it is ready for the target version.
+ *
+ * @phpstan-type Installed array{version: string, require: array<string,string>, type: string}
+ * @phpstan-type Module array{module: string, path: string, require: array<string,string>|null, version: string}
+ * @phpstan-type Published array{version: string, require: array<string,string>, type: string, abandoned: string}
  */
 class Analyzer
 {
@@ -31,13 +35,13 @@ class Analyzer
     /**
      * Build the report.
      *
-     * @param array<string,array{version: string, require: array<string,string>, type: string}> $packages
-     *     Installed Composer packages
-     * @param array<int,array{module: string, path: string, require: array<string,string>|null, version: string}> $modules
-     *     Modules in app/code
+     * The lookup callable takes a package name and returns its published stable versions, newest first
+     * (MetadataExpander format), or null when the package isn't on Packagist or lookups are off.
+     *
+     * @param array<string,Installed> $packages Installed Composer packages
+     * @param array<int,Module> $modules Modules in app/code
      * @param Target $target
-     * @param callable $lookup fn(string $name): ?array Published stable versions, newest first (MetadataExpander
-     *     format), or null when the package isn't on Packagist or lookups are off
+     * @param callable $lookup
      * @param string[] $ignored Package or module names to skip; a trailing * matches a prefix
      * @param array<string,string> $meta
      * @return Report
@@ -51,11 +55,11 @@ class Analyzer
         array $meta = []
     ): Report {
         $results = [];
+        $managed = $this->managedByMagento($packages, $target);
         foreach ($packages as $name => $package) {
             $name = strtolower((string) $name);
-            if ($this->isIgnored($name, $ignored)
-                || str_starts_with($name, 'magento/')
-                || $target->ships($name)
+            if (isset($managed[$name])
+                || $this->isIgnored($name, $ignored)
                 || !$this->checker->isMagentoRelated($package['require'], $package['type'])
             ) {
                 continue;
@@ -75,12 +79,46 @@ class Analyzer
     }
 
     /**
+     * Packages that Magento itself installs and upgrades: magento/* packages, packages the target release ships
+     * (such as bundled extension metapackages) and everything installed only because one of those requires it.
+     *
+     * @param array<string,Installed> $packages
+     * @param Target $target
+     * @return array<string,bool>
+     */
+    private function managedByMagento(array $packages, Target $target): array
+    {
+        $packages = array_change_key_case($packages, CASE_LOWER);
+        $queue = [];
+        foreach (array_keys($packages) as $name) {
+            if (str_starts_with($name, 'magento/') || $target->ships($name)) {
+                $queue[] = $name;
+            }
+        }
+        $managed = [];
+        while ($queue) {
+            $name = array_pop($queue);
+            if (isset($managed[$name])) {
+                continue;
+            }
+            $managed[$name] = true;
+            foreach (array_keys($packages[$name]['require'] ?? []) as $dependency) {
+                $dependency = strtolower((string) $dependency);
+                if (isset($packages[$dependency]) && !isset($managed[$dependency])) {
+                    $queue[] = $dependency;
+                }
+            }
+        }
+        return $managed;
+    }
+
+    /**
      * One Composer package.
      *
      * @param string $name
-     * @param array{version: string, require: array<string,string>, type: string} $package
+     * @param Installed $package
      * @param Target $target
-     * @param array<int,array{version: string, require: array<string,string>, type: string, abandoned: string}>|null $remote
+     * @param array<int,Published>|null $remote
      * @return PackageResult
      */
     private function analysePackage(string $name, array $package, Target $target, ?array $remote): PackageResult
@@ -147,7 +185,7 @@ class Analyzer
     /**
      * One module in app/code.
      *
-     * @param array{module: string, path: string, require: array<string,string>|null, version: string} $module
+     * @param Module $module
      * @param Target $target
      * @return PackageResult
      */

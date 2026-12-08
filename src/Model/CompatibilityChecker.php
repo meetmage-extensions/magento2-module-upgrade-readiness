@@ -54,7 +54,13 @@ class CompatibilityChecker
             }
             $checked++;
             if (!$this->versions->intersects($shipped, $constraint)) {
-                $conflicts[] = sprintf('%s %s (Magento %s has %s)', $name, $constraint, $target->getMagento(), $shipped);
+                $conflicts[] = sprintf(
+                    '%s %s (Magento %s has %s)',
+                    $name,
+                    $constraint,
+                    $target->getMagento(),
+                    $shipped
+                );
             }
         }
         return ['compatible' => !$conflicts, 'conflicts' => $conflicts, 'checked' => $checked];

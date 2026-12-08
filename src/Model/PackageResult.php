@@ -157,7 +157,8 @@ class PackageResult
         if ($this->data['source'] !== self::SOURCE_COMPOSER || $this->data['recommended'] === '') {
             return '';
         }
-        return sprintf('composer require %s:^%s --no-update', $this->data['name'], ltrim($this->data['recommended'], 'v'));
+        $version = ltrim($this->data['recommended'], 'v');
+        return sprintf('composer require %s:^%s --no-update', $this->data['name'], $version);
     }
 
     /**

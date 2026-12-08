@@ -6,6 +6,8 @@ namespace MeetMage\UpgradeReadiness\Model;
 /**
  * Works out which Magento versions you can upgrade to, which PHP versions each supports,
  * and the exact package versions each release ships.
+ *
+ * @phpstan-type Release array{version: string, require: array<string,string>}
  */
 class TargetResolver
 {
@@ -27,7 +29,7 @@ class TargetResolver
     /**
      * Upgrade targets: the newest patch of the current release line and of every newer line, newest first.
      *
-     * @param array<int,array{version: string, require: array<string,string>}> $releases
+     * @param array<int,Release> $releases
      * @param string $current Installed Magento version, e.g. "2.4.7-p3"
      * @return array<string,string[]> Magento version => supported PHP minor versions (lowest first)
      */
@@ -48,7 +50,7 @@ class TargetResolver
     /**
      * Build the target for a Magento version and PHP minor version.
      *
-     * @param array<int,array{version: string, require: array<string,string>}> $releases
+     * @param array<int,Release> $releases
      * @param string $magento
      * @param string $php Empty for the newest PHP the release supports
      * @return Target|null Null when the version isn't in the release list
@@ -86,8 +88,8 @@ class TargetResolver
     /**
      * Releases keyed by version.
      *
-     * @param array<int,array{version: string, require: array<string,string>}> $releases
-     * @return array<string,array{version: string, require: array<string,string>}>
+     * @param array<int,Release> $releases
+     * @return array<string,Release>
      */
     private function index(array $releases): array
     {

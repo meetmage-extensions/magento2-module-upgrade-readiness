@@ -48,7 +48,9 @@ $report = $view->getReport();
                         <?php endforeach; ?>
                     </select>
                 </label>
-                <button type="submit" class="action-secondary"><span><?= $escaper->escapeHtml(__('Show')) ?></span></button>
+                <button type="submit" class="action-secondary">
+                    <span><?= $escaper->escapeHtml(__('Show')) ?></span>
+                </button>
             </form>
             <form method="post" action="<?= $escaper->escapeUrl($view->getRunUrl()) ?>">
                 <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
@@ -104,7 +106,9 @@ $report = $view->getReport();
                         $report->get('target_php'),
                         $report->get('generated_at')
                     )) ?>
-                    <a href="<?= $escaper->escapeUrl($view->getExportUrl()) ?>"><?= $escaper->escapeHtml(__('Download CSV')) ?></a>
+                    <a href="<?= $escaper->escapeUrl($view->getExportUrl()) ?>">
+                        <?= $escaper->escapeHtml(__('Download CSV')) ?>
+                    </a>
                 </p>
                 <?php if ($report->get('lookups') !== '1'): ?>
                     <p class="mm-ur-muted"><?= $escaper->escapeHtml(__(
@@ -143,7 +147,9 @@ $report = $view->getReport();
                         <td>
                             <?= $escaper->escapeHtml($result->getInstalled() ?: '-') ?>
                             <?php if ($result->getLatest() && $result->getLatest() !== $result->getInstalled()): ?>
-                                <div class="mm-ur-muted"><?= $escaper->escapeHtml(__('latest %1', $result->getLatest())) ?></div>
+                                <div class="mm-ur-muted">
+                                    <?= $escaper->escapeHtml(__('latest %1', $result->getLatest())) ?>
+                                </div>
                             <?php endif; ?>
                         </td>
                         <td>
@@ -160,7 +166,11 @@ $report = $view->getReport();
                             <?php endif; ?>
                             <?php if ($result->getConflicts()): ?>
                                 <details>
-                                    <summary><?= $escaper->escapeHtml(__('%1 conflict(s)', count($result->getConflicts()))) ?></summary>
+                                    <summary>
+                                        <?= $escaper->escapeHtml(
+                                            __('%1 conflict(s)', count($result->getConflicts()))
+                                        ) ?>
+                                    </summary>
                                     <ul>
                                         <?php foreach ($result->getConflicts() as $conflict): ?>
                                             <li><code><?= $escaper->escapeHtml($conflict) ?></code></li>
