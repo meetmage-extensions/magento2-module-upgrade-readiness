@@ -1,0 +1,136 @@
+/* MeetMage Upgrade Readiness: admin report page */
+.mm-ur {
+    max-width: 1200px;
+}
+.mm-ur-current {
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+.mm-ur-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    padding: 16px;
+    background: #f8f8f8;
+    border: 1px solid #e3e3e3;
+    margin-bottom: 24px;
+}
+.mm-ur-pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+.mm-ur-pick label span {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+.mm-ur-link {
+    align-self: center;
+}
+.mm-ur-empty {
+    padding: 24px;
+    border: 1px dashed #c4c4c4;
+}
+.mm-ur-muted {
+    color: #6b7280;
+    font-size: 12px;
+}
+.mm-ur-summary {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.mm-ur-summary h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+.mm-ur-score {
+    width: 112px;
+    height: 112px;
+    flex: none;
+    border-radius: 50%;
+    border: 8px solid #15803d;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.mm-ur-score strong {
+    font-size: 28px;
+    line-height: 1;
+}
+.mm-ur-score span {
+    font-size: 12px;
+    color: #6b7280;
+}
+.mm-ur-verdict-updates .mm-ur-score {
+    border-color: #d97706;
+}
+.mm-ur-verdict-blocked .mm-ur-score {
+    border-color: #b91c1c;
+}
+.mm-ur-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+.mm-ur-pill {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #f3f4f6;
+    color: #374151;
+    white-space: nowrap;
+}
+.mm-ur-ready {
+    background: #dcfce7;
+    color: #166534;
+}
+.mm-ur-update {
+    background: #fef3c7;
+    color: #92400e;
+}
+.mm-ur-blocked {
+    background: #fee2e2;
+    color: #991b1b;
+}
+.mm-ur-vendor,
+.mm-ur-review {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+.mm-ur-abandoned {
+    background: #fce7f3;
+    color: #9d174d;
+    margin-top: 4px;
+}
+.mm-ur-table td {
+    vertical-align: top;
+}
+.mm-ur-code {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 6px;
+    background: #f3f4f6;
+    font-size: 12px;
+    word-break: break-all;
+}
+.mm-ur-table details {
+    margin-top: 6px;
+}
+.mm-ur-table details code {
+    font-size: 12px;
+}
+.mm-ur-help {
+    margin-top: 24px;
+    padding: 16px;
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+}

@@ -1,0 +1,192 @@
+<?php
+/**
+ * Upgrade Readiness report page.
+ *
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \MeetMage\UpgradeReadiness\ViewModel\ReportView $view
+ */
+$view = $block->getData('view_model');
+$options = $view->getTargetOptions();
+$target = $view->getSelectedTarget();
+$php = $view->getSelectedPhp();
+$report = $view->getReport();
+?>
+<div class="mm-ur">
+    <p class="mm-ur-current">
+        <?= $escaper->escapeHtml(__(
+            'This store runs Magento %1 on PHP %2.',
+            $view->getCurrentVersion(),
+            $view->getCurrentPhp()
+        )) ?>
+    </p>
+
+    <?php if ($view->getError()): ?>
+        <div class="message message-error"><div><?= $escaper->escapeHtml($view->getError()) ?></div></div>
+    <?php elseif ($options): ?>
+        <div class="mm-ur-bar">
+            <form method="get" action="<?= $escaper->escapeUrl($view->getIndexUrl()) ?>" class="mm-ur-pick">
+                <label>
+                    <span><?= $escaper->escapeHtml(__('Upgrade to Magento')) ?></span>
+                    <select name="target" class="admin__control-select">
+                        <?php foreach (array_keys($options) as $version): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($version) ?>"
+                                <?= $version === $target ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($version) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label>
+                    <span><?= $escaper->escapeHtml(__('on PHP')) ?></span>
+                    <select name="php" class="admin__control-select">
+                        <?php foreach ($options[$target] ?? [] as $version): ?>
+                            <option value="<?= $escaper->escapeHtmlAttr($version) ?>"
+                                <?= $version === $php ? 'selected' : '' ?>>
+                                <?= $escaper->escapeHtml($version) ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <button type="submit" class="action-secondary"><span><?= $escaper->escapeHtml(__('Show')) ?></span></button>
+            </form>
+            <form method="post" action="<?= $escaper->escapeUrl($view->getRunUrl()) ?>">
+                <input type="hidden" name="form_key" value="<?= $escaper->escapeHtmlAttr($block->getFormKey()) ?>"/>
+                <input type="hidden" name="target" value="<?= $escaper->escapeHtmlAttr($target) ?>"/>
+                <input type="hidden" name="php" value="<?= $escaper->escapeHtmlAttr($php) ?>"/>
+                <button type="submit" class="action-primary">
+                    <span><?= $escaper->escapeHtml($report ? __('Check again') : __('Check now')) ?></span>
+                </button>
+            </form>
+            <a class="mm-ur-link" href="<?= $escaper->escapeUrl($view->getConfigUrl()) ?>">
+                <?= $escaper->escapeHtml(__('Settings')) ?>
+            </a>
+        </div>
+    <?php endif; ?>
+
+    <?php if (!$report && !$view->getError()): ?>
+        <div class="mm-ur-empty">
+            <p><?= $escaper->escapeHtml(__(
+                'Pick the version you want to move to and click Check now. Every Composer extension, theme and '
+                . 'app/code module is compared with the exact package versions that Magento release ships.'
+            )) ?></p>
+            <p class="mm-ur-muted"><?= $escaper->escapeHtml(__(
+                'Only package names are sent to Packagist; installed versions stay on your server.'
+            )) ?></p>
+        </div>
+    <?php endif; ?>
+
+    <?php if ($report): ?>
+        <?php $counts = $report->getCounts(); ?>
+        <div class="mm-ur-summary mm-ur-verdict-<?= $escaper->escapeHtmlAttr($report->getVerdict()) ?>">
+            <div class="mm-ur-score">
+                <strong><?= (int) $report->getScore() ?>%</strong>
+                <span><?= $escaper->escapeHtml(__('ready now')) ?></span>
+            </div>
+            <div>
+                <h2><?= $escaper->escapeHtml($view->getVerdictText($report)) ?></h2>
+                <div class="mm-ur-counts">
+                    <?php foreach (\MeetMage\UpgradeReadiness\Model\Status::ORDER as $status): ?>
+                        <span class="mm-ur-pill mm-ur-<?= $escaper->escapeHtmlAttr($status) ?>">
+                            <?= (int) $counts[$status] ?> <?= $escaper->escapeHtml($view->getStatusLabel($status)) ?>
+                        </span>
+                    <?php endforeach; ?>
+                    <?php if ($report->getAbandonedCount()): ?>
+                        <span class="mm-ur-pill mm-ur-abandoned">
+                            <?= (int) $report->getAbandonedCount() ?> <?= $escaper->escapeHtml(__('Abandoned')) ?>
+                        </span>
+                    <?php endif; ?>
+                </div>
+                <p class="mm-ur-muted">
+                    <?= $escaper->escapeHtml(__(
+                        'Target: Magento %1 on PHP %2. Checked %3 (UTC).',
+                        $report->get('target_magento'),
+                        $report->get('target_php'),
+                        $report->get('generated_at')
+                    )) ?>
+                    <a href="<?= $escaper->escapeUrl($view->getExportUrl()) ?>"><?= $escaper->escapeHtml(__('Download CSV')) ?></a>
+                </p>
+                <?php if ($report->get('lookups') !== '1'): ?>
+                    <p class="mm-ur-muted"><?= $escaper->escapeHtml(__(
+                        'Public lookups are off, so newer versions on Packagist were not checked.'
+                    )) ?></p>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <?php if ($report->getResults()): ?>
+            <table class="data-grid mm-ur-table">
+                <thead>
+                <tr>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Extension or module')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Installed')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                    <th class="data-grid-th"><?= $escaper->escapeHtml(__('What to do')) ?></th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php foreach ($report->getResults() as $result): ?>
+                    <tr>
+                        <td>
+                            <strong><?= $escaper->escapeHtml($result->getName()) ?></strong>
+                            <?php if ($result->getPath()): ?>
+                                <div class="mm-ur-muted"><?= $escaper->escapeHtml($result->getPath()) ?></div>
+                            <?php endif; ?>
+                            <?php if ($result->getAbandoned() !== ''): ?>
+                                <span class="mm-ur-pill mm-ur-abandoned">
+                                    <?= $escaper->escapeHtml($result->getAbandoned() === 'yes'
+                                        ? __('Abandoned')
+                                        : __('Abandoned, use %1', $result->getAbandoned())) ?>
+                                </span>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <?= $escaper->escapeHtml($result->getInstalled() ?: '-') ?>
+                            <?php if ($result->getLatest() && $result->getLatest() !== $result->getInstalled()): ?>
+                                <div class="mm-ur-muted"><?= $escaper->escapeHtml(__('latest %1', $result->getLatest())) ?></div>
+                            <?php endif; ?>
+                        </td>
+                        <td>
+                            <span class="mm-ur-pill mm-ur-<?= $escaper->escapeHtmlAttr($result->getStatus()) ?>">
+                                <?= $escaper->escapeHtml($view->getStatusLabel($result->getStatus())) ?>
+                            </span>
+                        </td>
+                        <td>
+                            <?php if ($result->getNote()): ?>
+                                <div><?= $escaper->escapeHtml($result->getNote()) ?></div>
+                            <?php endif; ?>
+                            <?php if ($result->getStatus() === 'update' && $result->getCommand()): ?>
+                                <code class="mm-ur-code"><?= $escaper->escapeHtml($result->getCommand()) ?></code>
+                            <?php endif; ?>
+                            <?php if ($result->getConflicts()): ?>
+                                <details>
+                                    <summary><?= $escaper->escapeHtml(__('%1 conflict(s)', count($result->getConflicts()))) ?></summary>
+                                    <ul>
+                                        <?php foreach ($result->getConflicts() as $conflict): ?>
+                                            <li><code><?= $escaper->escapeHtml($conflict) ?></code></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </details>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <div class="message message-success"><div><?= $escaper->escapeHtml(__(
+                'No third-party extensions or app/code modules were found.'
+            )) ?></div></div>
+        <?php endif; ?>
+
+        <div class="mm-ur-help">
+            <strong><?= $escaper->escapeHtml(__('Want the upgrade done for you?')) ?></strong>
+            <?= $escaper->escapeHtml(__(
+                'Send this CSV for a fixed-price quote. Extensions, custom code, Hyvä and PHP are covered.'
+            )) ?>
+            <a href="<?= $escaper->escapeUrl($view->getHelpUrl()) ?>" target="_blank" rel="noopener">
+                <?= $escaper->escapeHtml(__('Magento upgrade service')) ?>
+            </a>
+        </div>
+    <?php endif; ?>
+</div>

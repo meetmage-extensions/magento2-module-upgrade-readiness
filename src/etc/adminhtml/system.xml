@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="meetmage" translate="label" sortOrder="400">
+            <label>MeetMage</label>
+        </tab>
+        <section id="meetmage_upgradereadiness" translate="label" sortOrder="35" showInDefault="1">
+            <class>separator-top</class>
+            <label>Upgrade Readiness</label>
+            <tab>meetmage</tab>
+            <resource>MeetMage_UpgradeReadiness::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1">
+                <label>General</label>
+                <comment><![CDATA[The report is under System &gt; Other Settings &gt; Upgrade Readiness, or run
+                    bin/magento meetmage:upgrade:check.]]></comment>
+                <field id="external_lookups" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1">
+                    <label>Look Up Public Package Data</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Reads the Magento release list and published extension versions from Packagist.
+                        Only package names are sent; installed versions stay on your server. Required for the
+                        report.</comment>
+                </field>
+                <field id="release_feed_url" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1">
+                    <label>Magento Release Feed</label>
+                    <comment>Composer metadata that lists Magento Open Source releases. Leave empty to use the
+                        public Mage-OS mirror. Must start with https://.</comment>
+                </field>
+                <field id="repository_url" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1">
+                    <label>Package Repository</label>
+                    <comment>Composer v2 metadata URL for extension versions. Leave empty for Packagist
+                        (https://repo.packagist.org/p2/). Must start with https://.</comment>
+                </field>
+                <field id="ignored" translate="label comment" type="textarea" sortOrder="40" showInDefault="1">
+                    <label>Leave Out</label>
+                    <comment>Package or module names to leave out of the report, one per line. End with * to
+                        match a vendor, e.g. vendor/* or Vendor_*</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

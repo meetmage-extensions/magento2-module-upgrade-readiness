@@ -1,0 +1,63 @@
+{
+    "name": "meetmage/module-upgrade-readiness",
+    "description": "Admin report and CLI that check every installed extension, theme and app/code module against your next Magento and PHP version: what is ready, what needs an update and what blocks the upgrade.",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": [
+        "magento2",
+        "magento",
+        "adobe-commerce",
+        "upgrade",
+        "magento-upgrade",
+        "compatibility",
+        "composer",
+        "php-upgrade"
+    ],
+    "authors": [
+        {
+            "name": "Meet Shekhat",
+            "email": "meetshekhat1988@gmail.com",
+            "homepage": "https://meetshekhat.com"
+        }
+    ],
+    "homepage": "https://github.com/meetmage-extensions/magento2-module-upgrade-readiness",
+    "support": {
+        "issues": "https://github.com/meetmage-extensions/magento2-module-upgrade-readiness/issues",
+        "source": "https://github.com/meetmage-extensions/magento2-module-upgrade-readiness"
+    },
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "composer/semver": "^3.0",
+        "magento/framework": "^103.0",
+        "magento/module-backend": "*",
+        "magento/module-config": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5",
+        "phpstan/phpstan": "^1.12",
+        "bitexpert/phpstan-magento": "^0.32",
+        "phpstan/extension-installer": "^1.4"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "MeetMage\\UpgradeReadiness\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MeetMage\\UpgradeReadiness\\Test\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "magento/composer-dependency-version-audit-plugin": false,
+            "magento/magento-composer-installer": false,
+            "phpstan/extension-installer": true,
+            "laminas/laminas-dependency-plugin": false
+        }
+    }
+}

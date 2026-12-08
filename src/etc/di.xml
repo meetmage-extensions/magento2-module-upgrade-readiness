@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- CLI: bin/magento meetmage:upgrade:check (dependencies load only when the command runs) -->
+    <type name="MeetMage\UpgradeReadiness\Console\Command\CheckCommand">
+        <arguments>
+            <argument name="scanner" xsi:type="object">MeetMage\UpgradeReadiness\Model\Scanner\Proxy</argument>
+        </arguments>
+    </type>
+    <virtualType name="MeetMageUrCheckCommand" type="MeetMage\UpgradeReadiness\Console\Command\CheckCommand"/>
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="meetmage_ur_check" xsi:type="object">MeetMageUrCheckCommand</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <!-- Short name for the report page view model (used in layout XML) -->
+    <virtualType name="MeetMageUrReportView" type="MeetMage\UpgradeReadiness\ViewModel\ReportView"/>
+</config>
