@@ -1,5 +1,7 @@
 # Upgrade Readiness for Magento 2
 
+![Upgrade Readiness for Magento 2](docs/images/hero.webp)
+
 A free upgrade planner for your Magento store. Pick the Magento and PHP version you want to move to, and one page
 in the admin tells you, for **every installed extension, theme and app/code module**, whether it **works as it
 is**, **needs an update** (and which version), or **blocks the upgrade**. You get it before you start the

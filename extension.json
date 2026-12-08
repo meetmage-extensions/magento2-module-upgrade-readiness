@@ -66,7 +66,28 @@
         "magento2"
     ],
     "testedOn": "2.4.9",
-    "images": [],
+    "images": [
+        {
+            "src": "docs/images/hero.webp",
+            "alt": "Upgrade Readiness for Magento 2: know what your upgrade involves before you start"
+        },
+        {
+            "src": "docs/images/extension-status.webp",
+            "alt": "Every extension gets a status: ready, update needed, blocks the upgrade or ask the vendor"
+        },
+        {
+            "src": "docs/images/version-match.webp",
+            "alt": "Matches each extension's requirements with the exact versions your target Magento release ships"
+        },
+        {
+            "src": "docs/images/update-path.webp",
+            "alt": "Shows the version to update to and the composer command to run"
+        },
+        {
+            "src": "docs/images/csv-cli.webp",
+            "alt": "CSV export and a CLI command, with only package names sent to Packagist"
+        }
+    ],
     "documentation": "https://github.com/meetmage-extensions/magento2-module-upgrade-readiness#readme",
     "status": "in-development"
 }
