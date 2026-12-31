@@ -20,6 +20,9 @@ the new release, which ones need PHP 8.4 support, and which ones were abandoned 
 means trying `composer update`, reading the conflict, fixing one package, and trying again. This module works it
 out in advance from the same data Composer uses.
 
+For a single package, Composer can already tell you: `composer why-not magento/framework 103.0.9` lists what blocks
+that version. This module answers the same question for every extension at once, and adds which version to update to.
+
 ## How it works
 
 1. It reads the exact package versions the target Magento release ships (for example `magento/framework 103.0.9`,
@@ -102,11 +105,20 @@ Then open **System → Other Settings → Upgrade Readiness** and click **Check 
 
 - The check uses the requirements each package declares. A package that allows any Magento version (`*`) is
   reported as ready with a note to test it, because its code may still need changes.
+- Only the direct requirements of each extension are checked, against everything the target release requires
+  (including the `monolog`, `symfony` and `laminas` versions it lists). Conflicts deeper in the dependency tree are
+  not found, and neither are packages that Composer refuses because of a security advisory (`block-insecure`).
+- Mage-OS installations are not supported yet: `replace` and `provide` are not read, so results there can be wrong.
 - Requirements are compared with Magento Open Source releases. Adobe Commerce adds its own modules; the shared
   core is the same, so results apply, but Commerce-only modules are not checked.
 - Packages from Marketplace or private repositories can only be checked against what is installed, not against
   newer versions.
-- Custom code in `app/code` is not analysed line by line. Run `setup:di:compile` and your tests on the target.
+- Custom code in `app/code` is not analysed line by line.
+
+**Ready** means that Composer should accept the extension, not that its code works. On a staging copy, run
+`setup:di:compile`, PHP_CodeSniffer with the
+[PHPCompatibility](https://github.com/PHPCompatibility/PHPCompatibility) standard over `app/code` and your third-party
+extensions, and then your own tests.
 
 ## Need help with the upgrade?
 
